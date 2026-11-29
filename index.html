@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="紅毛城與英國領事館數位展覽企劃：歷史導覽、實景相簿與互動闖關遊戲。">
+<title>紅磚映古堡，土毛利展風光——一起探索紅毛城 | 數位展覽企劃</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: { colors: { heritage: {
+  50:'#fdf8f5',100:'#faefe6',200:'#f2dbc5',300:'#e5bc99',600:'#b8623b',700:'#994c2c',800:'#7a3c23',900:'#5c2d1b',950:'#381a0f' } } } } }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body { font-family: 'Noto Sans TC','Inter','Noto Sans JP',sans-serif; }
+html { scroll-padding-top: 6rem; }
+.hero-bg { background-color:#381a0f; background-image:radial-gradient(rgba(184,98,59,.3) 1px,transparent 1px); background-size:28px 28px; }
+:focus-visible { outline:3px solid #e5bc99; outline-offset:2px; }
+@media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body class="bg-heritage-50 text-stone-800 antialiased selection:bg-heritage-600 selection:text-white">
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-heritage-950/95 text-white backdrop-blur-md border-b border-heritage-800/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <a href="#" class="flex items-center space-x-3 group">
+      <div class="w-10 h-10 rounded-xl bg-heritage-600 flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-105 transition">紅</div>
+      <div>
+        <span class="font-bold text-base sm:text-lg tracking-wide block">紅18鈴叮</span>
+        <span class="text-xs text-heritage-300 hidden sm:block">紅磚映古堡，土毛利展風光</span>
+      </div>
+    </a>
+    <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium" aria-label="主選單">
+<a href="#home" data-nav="home" class="hover:text-heritage-300 transition">首頁</a>
+<a href="#heritage" data-nav="heritage" class="hover:text-heritage-300 transition">古蹟導覽</a>
+<a href="#project" data-nav="project" class="hover:text-heritage-300 transition">專案企劃</a>
+<a href="#people" data-nav="people" class="hover:text-heritage-300 transition">客群與風險</a>
+<a href="#game" data-nav="game-page" class="hover:text-heritage-300 transition">互動遊戲</a>
+<a href="#sources" data-nav="sources-page" class="hover:text-heritage-300 transition">資料來源</a>
+</nav>
+    <div class="flex items-center space-x-3">
+      <button id="guide-btn" type="button" aria-expanded="false" aria-controls="guide-panel" aria-label="語音導覽" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 px-3 sm:px-4 py-2.5 rounded-xl text-sm font-semibold transition"><i class="fa-solid fa-headphones"></i><span class="hidden sm:inline">語音導覽</span></button>
+      <a href="#game" class="hidden sm:inline-flex bg-heritage-600 hover:bg-heritage-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-lg transition">立即體驗 <i class="fa-solid fa-gamepad ml-2 mt-0.5"></i></a>
+      <button id="menu-btn" type="button" class="lg:hidden p-2 rounded-lg hover:bg-white/10" aria-label="開啟選單" aria-expanded="false" aria-controls="mobile-menu"><i class="fa-solid fa-bars text-xl"></i></button>
+    </div>
+  </div>
+  <nav id="mobile-menu" class="hidden lg:hidden bg-heritage-950 border-t border-heritage-800/50 px-4 py-3 grid grid-cols-2 gap-1 text-sm">
+<a href="#home" data-nav="home" class="p-3 rounded-lg hover:bg-white/10">首頁</a>
+<a href="#heritage" data-nav="heritage" class="p-3 rounded-lg hover:bg-white/10">古蹟導覽</a>
+<a href="#project" data-nav="project" class="p-3 rounded-lg hover:bg-white/10">專案企劃</a>
+<a href="#people" data-nav="people" class="p-3 rounded-lg hover:bg-white/10">客群與風險</a>
+<a href="#game" data-nav="game-page" class="p-3 rounded-lg hover:bg-white/10">互動遊戲</a>
+<a href="#sources" data-nav="sources-page" class="p-3 rounded-lg hover:bg-white/10">資料來源</a>
+</nav>
+</header>
+
+<section data-home-only class="relative min-h-[85vh] hero-bg text-white flex items-center justify-center pt-28 pb-20 px-4 overflow-hidden">
+  <div class="absolute inset-0 opacity-20 bg-cover bg-center mix-blend-overlay" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Fort_Santo_Domingo,_New_Taipei,_Jan_2025_(3).jpg?width=1200');"></div>
+  <div class="relative max-w-5xl mx-auto text-center z-10">
+    <span class="inline-block bg-heritage-600/90 text-heritage-100 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-6 border border-heritage-500/40 shadow-lg">國家一級古蹟 · 沉浸式數位展覽企劃</span>
+    <h1 class="text-3xl sm:text-5xl lg:text-7xl font-black tracking-tight mb-6 leading-tight">紅磚映古堡，土毛利展風光<br><span class="text-heritage-300 text-2xl sm:text-4xl lg:text-5xl mt-3 block font-bold">——一起探索紅毛城</span></h1>
+    <p class="text-stone-300 text-base sm:text-xl max-w-3xl mx-auto mb-10 leading-relaxed font-light">從西班牙聖多明哥城、荷蘭紅毛城到英國領事館，跨越數百年歷史歲月，結合現代數位互動科技，帶您身臨其境探索淡水河畔的文化寶藏。</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="#intro" class="bg-heritage-600 hover:bg-heritage-700 text-white font-medium px-8 py-3.5 rounded-xl shadow-xl transition flex items-center"><i class="fa-solid fa-book-open mr-2"></i> 探索展覽內容</a>
+      <a href="#gallery" class="bg-white/10 hover:bg-white/20 text-white font-medium px-8 py-3.5 rounded-xl border border-white/20 transition flex items-center"><i class="fa-solid fa-images mr-2"></i> 古蹟實景相簿</a>
+    </div>
+  </div>
+</section>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-20">
+<div id="home" data-page class="space-y-20">
+
+<section id="intro" class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-stone-200">
+  <div class="max-w-3xl mx-auto text-center mb-12">
+    <h2 class="text-3xl font-extrabold text-stone-900">專案主題介紹與時空背景</h2>
+    <p class="text-stone-600 mt-2">紅磚映古堡，土毛利展風光——深入探索淡水歷史與未來展覽藍圖。</p>
+  </div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+    <div class="space-y-6">
+      <div class="flex items-start space-x-4">
+        <div class="w-12 h-12 rounded-2xl bg-heritage-100 text-heritage-700 flex items-center justify-center shrink-0 text-xl"><i class="fa-solid fa-landmark"></i></div>
+        <div><h3 class="text-lg font-bold text-stone-900 mb-1">主題地點：紅毛城 + 英國領事館</h3>
+        <p class="text-stone-600 text-sm leading-relaxed">本專案聚焦於淡水最具代表性的國家一級古蹟「紅毛城」與「前清英國領事官邸」，結合在地歷史、建築特色與現代數位科技展示。</p></div>
+      </div>
+      <div class="flex items-start space-x-4">
+        <div class="w-12 h-12 rounded-2xl bg-heritage-100 text-heritage-700 flex items-center justify-center shrink-0 text-xl"><i class="fa-solid fa-timeline"></i></div>
+        <div><h3 class="text-lg font-bold text-stone-900 mb-1">發展時間：1980年收回至今與 2027 年規劃</h3>
+        <p class="text-stone-600 text-sm leading-relaxed">自 1980 年政府收回管理並於 1984 年正式開放參觀以來，經歷多次展覽更新。本專案同時規劃展望至 2027 年的數位展覽升級方案，擺脫過時單調的傳統展示。</p></div>
+      </div>
+    </div>
+    <div class="rounded-2xl overflow-hidden shadow-md border border-stone-200 h-80"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Residence_santo_domingo.jpg?width=1200" alt="英國領事官邸" class="w-full h-full object-cover" loading="lazy"></div>
+  </div>
+</section>
+
+<section aria-labelledby="explore"><h2 id="explore" class="text-2xl font-bold text-stone-900 mb-6 text-center">探索網站</h2><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"><a href="#heritage" class="block bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:border-heritage-600 hover:shadow-md transition"><div class="w-11 h-11 rounded-xl bg-heritage-100 text-heritage-700 flex items-center justify-center mb-4"><i class="fa-solid fa-landmark"></i></div><h3 class="font-bold text-stone-900 mb-1">古蹟導覽</h3><p class="text-xs text-stone-600 leading-relaxed">紅毛城主樓、英國領事官邸與南門的歷史與建築，附實景相簿。</p></a><a href="#project" class="block bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:border-heritage-600 hover:shadow-md transition"><div class="w-11 h-11 rounded-xl bg-heritage-100 text-heritage-700 flex items-center justify-center mb-4"><i class="fa-solid fa-diagram-project"></i></div><h3 class="font-bold text-stone-900 mb-1">專案企劃</h3><p class="text-xs text-stone-600 leading-relaxed">團隊分工、專案範疇、時程與交通資訊。</p></a><a href="#people" class="block bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:border-heritage-600 hover:shadow-md transition"><div class="w-11 h-11 rounded-xl bg-heritage-100 text-heritage-700 flex items-center justify-center mb-4"><i class="fa-solid fa-user-group"></i></div><h3 class="font-bold text-stone-900 mb-1">客群與風險</h3><p class="text-xs text-stone-600 leading-relaxed">目標客群、AI 工具揭露與風險管理。</p></a><a href="#game" class="block bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:border-heritage-600 hover:shadow-md transition"><div class="w-11 h-11 rounded-xl bg-heritage-100 text-heritage-700 flex items-center justify-center mb-4"><i class="fa-solid fa-gamepad"></i></div><h3 class="font-bold text-stone-900 mb-1">互動遊戲</h3><p class="text-xs text-stone-600 leading-relaxed">用 4 個小題目測試你對紅毛城的了解。</p></a><a href="#sources" class="block bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:border-heritage-600 hover:shadow-md transition"><div class="w-11 h-11 rounded-xl bg-heritage-100 text-heritage-700 flex items-center justify-center mb-4"><i class="fa-solid fa-book-open"></i></div><h3 class="font-bold text-stone-900 mb-1">資料來源</h3><p class="text-xs text-stone-600 leading-relaxed">文字資料與圖片出處、授權說明。</p></a></div></section>
+</div>
+<div id="heritage" data-page class="space-y-20 hidden">
+<section id="history" class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-stone-200 space-y-12">
+  <div class="max-w-3xl mx-auto text-center">
+    <h2 class="text-3xl font-extrabold text-stone-900">紅毛城與英國領事館深度導覽</h2>
+    <p class="text-stone-600 mt-2">探索百年古蹟的建築工藝、軍事防衛與中西合璧的歷史足跡。</p>
+  </div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+    <div class="space-y-4">
+      <span class="bg-heritage-100 text-heritage-800 text-xs px-3 py-1 rounded-full font-bold">軍事堡壘</span>
+      <h3 id="fort-main" class="text-2xl font-bold text-stone-900">1. 淡水紅毛城（主樓）</h3>
+      <p class="text-stone-700 text-sm leading-relaxed">紅毛城最早可追溯至 1629 年由<strong>西班牙人</strong>興建的「聖多明哥城」(Fort San Domingo)。1642 年荷蘭人擊退西班牙人後在原址附近重建石造堅固城堡，因當時民間稱荷蘭人為「紅毛」，故俗稱「紅毛城」。</p>
+      <ul class="space-y-2 text-sm text-stone-600">
+        <li><i class="fa-solid fa-check text-heritage-600 mr-2"></i><strong>外石內磚厚實牆體：</strong>主堡牆壁厚達數公尺，具備極佳抗砲火與防衛能力。</li>
+        <li><i class="fa-solid fa-check text-heritage-600 mr-2"></i><strong>穹窿構造：</strong>內部採半圓筒形穹窿構造，上下垂直交叉使整體結構更加穩固。</li>
+        <li><i class="fa-solid fa-check text-heritage-600 mr-2"></i><strong>英國增建防衛：</strong>19世紀租借時期於屋頂增設角樓與雉堞，供士兵掩護與居高臨下迎敵。</li>
+      </ul>
+    </div>
+    <div class="rounded-2xl overflow-hidden shadow-md border border-stone-200 h-72"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fort_Santo_Domingo,_New_Taipei,_Jan_2025_(3).jpg?width=1200" alt="紅毛城主樓" class="w-full h-full object-cover" loading="lazy"></div>
+  </div>
+  <hr class="border-stone-100">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+    <div class="order-2 lg:order-1 rounded-2xl overflow-hidden shadow-md border border-stone-200 h-72"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Residence_santo_domingo.jpg?width=1200" alt="英國領事官邸" class="w-full h-full object-cover" loading="lazy"></div>
+    <div class="order-1 lg:order-2 space-y-4">
+      <span class="bg-heritage-100 text-heritage-800 text-xs px-3 py-1 rounded-full font-bold">殖民地樣式洋樓</span>
+      <h3 id="residence" class="text-2xl font-bold text-stone-900">2. 前清英國領事官邸</h3>
+      <p class="text-stone-700 text-sm leading-relaxed">自 1858 年淡水開港後，英國於 1867 年租借紅毛城作為領事館，並於 1891 年在旁增建兩層樓的<strong>英國領事官邸</strong>，展現維多利亞時代洋樓美學。</p>
+      <ul class="space-y-2 text-sm text-stone-600">
+        <li><i class="fa-solid fa-check text-heritage-600 mr-2"></i><strong>中西合璧工藝：</strong>中國紅磚結合閩南紅瓦與維多利亞紅磚拱廊（Verandah）。</li>
+        <li><i class="fa-solid fa-check text-heritage-600 mr-2"></i><strong>吉祥裝飾細節：</strong>綠釉花瓶欄杆取「平平安安」寓意，底座設有「錢紋」通氣孔。</li>
+        <li><i class="fa-solid fa-check text-heritage-600 mr-2"></i><strong>先進生活設施：</strong>採用防火波浪鐵板拱與工字鐵樑，並設有「僕役呼叫鈴」總機。</li>
+      </ul>
+    </div>
+  </div>
+  <hr class="border-stone-100">
+  <div class="bg-heritage-50 p-6 sm:p-8 rounded-2xl border border-heritage-200 flex items-start space-x-4">
+    <div class="w-12 h-12 rounded-xl bg-heritage-600 text-white flex items-center justify-center shrink-0 text-xl"><i class="fa-solid fa-archway"></i></div>
+    <div><h4 id="south-gate" class="text-lg font-bold text-stone-900 mb-1">3. 園區亮點：「南門」中式古城門</h4>
+    <p class="text-stone-700 text-sm leading-relaxed">位於紅毛城園區入口處，是清初修建紅毛城圍牆時同期以觀音山石條堆砌而成的中式古城門，門額上題有「南門」二字，見證了不同政權接管此地的歷史足跡。</p></div>
+  </div>
+</section>
+
+<section id="gallery" class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-stone-200">
+  <div class="max-w-3xl mx-auto text-center mb-10">
+    <h2 class="text-3xl font-extrabold text-stone-900">淡水紅毛城古蹟實景圖輯</h2>
+    <p class="text-stone-600 mt-2">堅固紅磚古堡、典雅維多利亞洋樓與淡水河畔風光。</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <figure class="rounded-2xl overflow-hidden shadow-md border border-stone-200 group">
+      <div class="h-60 overflow-hidden"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fort_Santo_Domingo,_New_Taipei,_Jan_2025_(3).jpg?width=1200" alt="紅毛城主樓" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy"></div>
+      <figcaption class="p-5"><h3 class="font-bold text-stone-900 mb-1">1. 紅毛城主樓</h3><p class="text-xs text-stone-600">厚實牆體與經典紅磚，見證西班牙與荷蘭百年滄桑。</p></figcaption>
+    </figure>
+    <figure class="rounded-2xl overflow-hidden shadow-md border border-stone-200 group">
+      <div class="h-60 overflow-hidden"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Residence_santo_domingo.jpg?width=1200" alt="英國領事官邸" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy"></div>
+      <figcaption class="p-5"><h3 class="font-bold text-stone-900 mb-1">2. 英國領事官邸</h3><p class="text-xs text-stone-600">典雅拱廊與尖斜屋頂，展現19世紀洋樓建築美學。</p></figcaption>
+    </figure>
+    <figure class="rounded-2xl overflow-hidden shadow-md border border-stone-200 group">
+      <div class="h-60 overflow-hidden"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Official_consulate_fort_santo_domingo.jpg?width=1200" alt="3. 紅毛城全景" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy"></div>
+      <figcaption class="p-5"><h3 class="font-bold text-stone-900 mb-1">3. 紅毛城全景</h3><p class="text-xs text-stone-600">紅毛城古堡（安東尼堡）外觀，是台灣現存最古老的建築之一。</p></figcaption>
+    </figure>
+    <figure class="rounded-2xl overflow-hidden shadow-md border border-stone-200 group">
+      <div class="h-60 overflow-hidden"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/View_at_Tansui.jpg?width=1200" alt="4. 淡水河畔" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy"></div>
+      <figcaption class="p-5"><h3 class="font-bold text-stone-900 mb-1">4. 淡水河畔</h3><p class="text-xs text-stone-600">紅毛城位於淡水河口的高地，視野遼闊。</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+</div>
+<div id="project" data-page class="space-y-20 hidden">
+<section id="team" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+  <div class="lg:col-span-2 bg-white rounded-3xl p-8 shadow-sm border border-stone-200 flex flex-col justify-between">
+    <div>
+      <h2 class="text-2xl font-bold text-stone-900 mb-4">專案成員、角色與貢獻比例</h2>
+      <p class="text-stone-600 text-sm mb-6 leading-relaxed">本團隊由 6 位成員組成，各司其職發揮專業所長，從專案管理、需求分析、系統架構到 UI/UX 設計與 QA 測試全面涵蓋。</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-heritage-50 border border-heritage-200"><span class="text-xs text-heritage-700 font-bold block mb-1">王苗蓁</span><h3 class="font-bold text-stone-900">PM 專案經理</h3><p class="text-xs text-stone-600 mt-1">統籌進度、分派工作、協調溝通與確保如期交付。</p><span class="mt-2 inline-block text-xs bg-heritage-200 text-heritage-900 px-2 py-0.5 rounded font-semibold">貢獻比例：17%</span></div>
+        <div class="p-4 rounded-xl bg-heritage-50 border border-heritage-200"><span class="text-xs text-heritage-700 font-bold block mb-1">林家禾、楊傑宇</span><h3 class="font-bold text-stone-900">BA 需求分析</h3><p class="text-xs text-stone-600 mt-1">收集需求、分析問題、確認功能與避免需求不清。</p><span class="mt-2 inline-block text-xs bg-heritage-200 text-heritage-900 px-2 py-0.5 rounded font-semibold">貢獻比例：33%</span></div>
+        <div class="p-4 rounded-xl bg-heritage-50 border border-heritage-200"><span class="text-xs text-heritage-700 font-bold block mb-1">邱俞皓</span><h3 class="font-bold text-stone-900">SA 系統架構</h3><p class="text-xs text-stone-600 mt-1">擬定系統架構、功能與流程邏輯，確保系統正常運作。</p><span class="mt-2 inline-block text-xs bg-heritage-200 text-heritage-900 px-2 py-0.5 rounded font-semibold">貢獻比例：17%</span></div>
+        <div class="p-4 rounded-xl bg-heritage-50 border border-heritage-200"><span class="text-xs text-heritage-700 font-bold block mb-1">張致愷</span><h3 class="font-bold text-stone-900">UI/UX 設計與記錄</h3><p class="text-xs text-stone-600 mt-1">介面設計、操作流程、會議記錄與 AI Log 管理。</p><span class="mt-2 inline-block text-xs bg-heritage-200 text-heritage-900 px-2 py-0.5 rounded font-semibold">貢獻比例：17%</span></div>
+      </div>
+    </div>
+    <div class="mt-6 pt-4 border-t border-stone-100 text-xs text-stone-500 flex justify-between items-center gap-4">
+      <span><strong>許俊翔</strong>：QA 品質與設計（測試功能、找出錯並回報）</span>
+      <span class="text-heritage-700 font-bold shrink-0">貢獻比例：16%</span>
+    </div>
+  </div>
+  <div class="bg-gradient-to-br from-heritage-900 to-heritage-950 text-white rounded-3xl p-8 shadow-xl flex flex-col justify-between">
+    <div>
+      <h2 class="text-xl font-bold mb-4">PM 排班與輪值表記錄</h2>
+      <p class="text-stone-300 text-sm mb-6">專案執行期間由 PM 與副 PM 輪值督導進度與會議紀錄。</p>
+      <ul class="space-y-4 text-sm">
+        <li class="bg-white/10 p-4 rounded-xl border border-white/10"><div class="flex justify-between items-center mb-1"><span class="font-bold text-heritage-200">王苗蓁 (PM)</span><span class="text-xs bg-heritage-600 px-2 py-0.5 rounded">初期排班</span></div><p class="text-xs text-stone-300">負責前期需求發想、MEMO 整理與初步架構確立。</p></li>
+        <li class="bg-white/10 p-4 rounded-xl border border-white/10"><div class="flex justify-between items-center mb-1"><span class="font-bold text-heritage-200">張致愷 (副 PM)</span><span class="text-xs bg-stone-700 px-2 py-0.5 rounded">中期排班</span></div><p class="text-xs text-stone-300">負責進度追蹤、問題釐清與協同組員分工。</p></li>
+      </ul>
+    </div>
+    <div class="mt-6 pt-4 border-t border-white/10 text-xs text-stone-400">* 完整排班表配合課堂進度每週滾動式調整。</div>
+  </div>
+</section>
+
+<section id="scope" class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-stone-200">
+  <div class="max-w-3xl mx-auto text-center mb-12">
+    <h2 class="text-3xl font-extrabold text-stone-900">專案目標與範疇界定 (Scope)</h2>
+    <p class="text-stone-600 mt-2">釐清本次數位展覽的開發核心與明確排除項目。</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-6 sm:p-8">
+      <div class="flex items-center space-x-3 mb-6"><div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center"><i class="fa-solid fa-check"></i></div><h3 class="text-xl font-bold text-emerald-900">本次專案要做 (Included)</h3></div>
+      <ul class="space-y-4 text-stone-700 text-sm">
+        <li class="flex items-start space-x-3"><i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i><div><strong class="text-stone-900 block">結合淡水地方歷史與展品</strong><span>深入挖掘紅毛城與英國領事館文史，增加互動性與趣味性。</span></div></li>
+        <li class="flex items-start space-x-3"><i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i><div><strong class="text-stone-900 block">打造沉浸式數位展覽網頁</strong><span>以 Vibe Coding 打造高質感網頁介面，支援行動裝置與電腦。</span></div></li>
+      </ul>
+    </div>
+    <div class="bg-rose-50/60 border border-rose-200 rounded-2xl p-6 sm:p-8">
+      <div class="flex items-center space-x-3 mb-6"><div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></div><h3 class="text-xl font-bold text-rose-900">本次專案不做 (Excluded)</h3></div>
+      <ul class="space-y-4 text-stone-700 text-sm">
+        <li class="flex items-start space-x-3"><i class="fa-solid fa-circle-xmark text-rose-600 mt-1"></i><div><strong class="text-stone-900 block">避免過於單調的傳統展品</strong><span>拒絕死板無互動的圖文看板，全面升級數位化體驗。</span></div></li>
+        <li class="flex items-start space-x-3"><i class="fa-solid fa-circle-xmark text-rose-600 mt-1"></i><div><strong class="text-stone-900 block">不盲目擴充戶外展示區硬體</strong><span>專注於核心網頁數位展覽與互動設計，不涉入過於龐大之土木工程。</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+  <div id="schedule" class="bg-white rounded-3xl p-8 shadow-sm border border-stone-200">
+    <h2 class="text-2xl font-bold text-stone-900 mb-4">規劃時程與進度</h2>
+    <p class="text-stone-600 text-sm mb-6">專案為期 1 個月，採敏捷迭代開發與分工推進。</p>
+    <div class="space-y-4 text-sm">
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 flex justify-between items-center gap-3"><div><strong class="text-stone-950 block">第 1 週：需求收集與主題確立</strong><span class="text-xs text-stone-500">收集歷史文獻、定義專案範圍與架構</span></div><span class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-1 rounded-full font-semibold shrink-0">已完成</span></div>
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 flex justify-between items-center gap-3"><div><strong class="text-stone-950 block">第 2 週：BA 需求分析與 SA 系統架構</strong><span class="text-xs text-stone-500">擬定系統架構與功能流程</span></div><span class="bg-amber-100 text-amber-800 text-xs px-2.5 py-1 rounded-full font-semibold shrink-0">進行中</span></div>
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 flex justify-between items-center gap-3"><div><strong class="text-stone-950 block">第 3-4 週：UI/UX 設計、開發與 QA 測試</strong><span class="text-xs text-stone-500">網頁實作、除錯回報與成果驗收</span></div><span class="bg-stone-100 text-stone-600 text-xs px-2.5 py-1 rounded-full font-semibold shrink-0">待展開</span></div>
+    </div>
+  </div>
+  <div id="transport" class="bg-white rounded-3xl p-8 shadow-sm border border-stone-200">
+    <h2 class="text-2xl font-bold text-stone-900 mb-6">交通指南與數據資料</h2>
+    <div class="space-y-4 text-sm text-stone-700">
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><strong class="text-stone-900 block mb-1"><i class="fa-solid fa-bus text-heritage-600 mr-2"></i>交通方式</strong><p class="text-xs text-stone-600 leading-relaxed">從淡水捷運站出發轉乘 <strong>紅26</strong> 公車，或搭乘 757, 837, 857, 836, 870, 873 號公車，亦可騎乘 YouBike 前往紅毛城。</p></div>
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><strong class="text-stone-900 block mb-1"><i class="fa-solid fa-chart-column text-heritage-600 mr-2"></i>數據與佐證資料</strong><p class="text-xs text-stone-600 leading-relaxed">依據淡水觀光人潮統計與實地勘查，傳統古蹟展覽缺乏互動，本專案透過數位展覽有效提升遊客停留時間與學習成效。</p></div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div id="people" data-page class="space-y-20 hidden">
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+  <div id="audience" class="bg-white rounded-3xl p-8 shadow-sm border border-stone-200">
+    <h2 class="text-2xl font-bold text-stone-900 mb-6">目標客群 (主要與次要)</h2>
+    <div class="space-y-4 text-sm">
+      <div class="p-4 rounded-xl bg-heritage-50 border border-heritage-200"><strong class="text-heritage-950 block mb-1"><i class="fa-solid fa-user-group text-heritage-600 mr-2"></i>主要客群 (Primary)</strong><p class="text-stone-600 text-xs leading-relaxed"><strong>國小學生</strong>（校外教學與文史教育）、<strong>來淡水觀光的外國人</strong>（國際旅客導覽需求）。</p></div>
+      <div class="p-4 rounded-xl bg-stone-50 border border-heritage-200"><strong class="text-stone-900 block mb-1"><i class="fa-solid fa-briefcase text-stone-600 mr-2"></i>次要客群 (Secondary)</strong><p class="text-stone-600 text-xs leading-relaxed"><strong>旅遊公司</strong>（尋求數位行程合作）、<strong>專業導覽團隊</strong>（文史工作者與解說員）。</p></div>
+    </div>
+  </div>
+  <div class="bg-white rounded-3xl p-8 shadow-sm border border-stone-200 flex flex-col justify-between">
+    <div>
+      <h2 class="text-2xl font-bold text-stone-900 mb-4">AI 工具揭露與資料來源</h2>
+      <p class="text-stone-600 text-sm mb-4 leading-relaxed">本專案嚴格遵循規範，記錄 AI 使用歷程與會議記錄，並參考官方古蹟文獻。</p>
+      <ul class="space-y-3 text-stone-700">
+        <li class="p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-center space-x-3"><i class="fa-solid fa-robot text-heritage-600"></i><span class="text-xs"><strong>AI 記錄 (AI Log)：</strong>用於程式碼協同生成與資料檢索。</span></li>
+        <li class="p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-center space-x-3"><i class="fa-solid fa-book-open text-heritage-600"></i><span class="text-xs"><strong>資料來源：</strong>淡水古蹟博物館、新北市觀光旅遊網與團隊田野調查。</span></li>
+      </ul>
+    </div>
+    <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-500 text-right">記錄人：王苗蓁 / 團隊協同</div>
+  </div>
+</section>
+
+<section class="max-w-3xl mx-auto">
+  <div id="risks" class="bg-white rounded-3xl p-8 shadow-sm border border-stone-200">
+    <h2 class="text-2xl font-bold text-stone-900 mb-6">風險管理與應對資源</h2>
+    <div class="space-y-4 text-sm text-stone-700">
+      <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/50"><strong class="text-rose-900 block mb-1">潛在風險識別</strong><ul class="list-disc list-inside space-y-1 text-stone-600 text-xs"><li>組員不來上課、每週投入時間不足。</li><li>個人能力與可配合時間有限。</li><li>地理位置交通不便、戶外多雨多蚊蟲。</li><li>展覽內容互動性低且一成不變。</li></ul></div>
+      <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50"><strong class="text-emerald-900 block mb-1">應對資源與解決方案</strong><ul class="list-disc list-inside space-y-1 text-stone-600 text-xs"><li>利用 AI 工具輔助查詢資料與加速開發。</li><li>組員彈性分工與線上協調克服時間限制。</li><li>設計豐富數位互動展覽與解謎遊戲提升趣味。</li></ul></div>
+    </div>
+  </div>
+</section>
+</div>
+<div id="game-page" data-page class="space-y-20 hidden">
+<section class="max-w-2xl mx-auto">
+  <div id="game" class="bg-gradient-to-br from-heritage-900 to-heritage-950 text-white rounded-3xl p-8 shadow-xl flex flex-col justify-between">
+    <div>
+      <h2 class="text-2xl font-bold mb-4">紅毛城歷史探索闖關遊戲</h2>
+      <p class="text-stone-300 text-sm mb-4"><strong>活動主題：</strong>紅毛城數位尋寶解謎——跟著古蹟歷史小學堂，一起闖關拿通關密語！</p>
+      <div id="quiz-box" class="bg-white/10 p-6 rounded-2xl border border-white/10 mb-4">
+        <h3 id="question-text" class="font-bold text-base mb-4 text-heritage-100"></h3>
+        <div id="options-container" class="space-y-2.5"></div>
+        <div id="result-message" class="mt-3 text-sm font-semibold hidden" aria-live="polite"></div>
+      </div>
+    </div>
+    <button type="button" onclick="resetQuiz()" class="w-full bg-heritage-600 hover:bg-heritage-700 text-white font-medium py-3 rounded-xl transition text-sm shadow-md">重新挑戰闖關遊戲</button>
+  </div>
+</section>
+
+</div>
+<div id="sources-page" data-page class="space-y-20 hidden">
+<section id="sources" class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-stone-200">
+  <div class="max-w-3xl mx-auto text-center mb-8"><h2 class="text-3xl font-extrabold text-stone-900">資料來源與圖片授權</h2>
+  <p class="text-stone-600 mt-2">文字內容的史實依據下列資料整理；點選連結可查看原文。</p></div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">
+    <div><h3 class="font-bold text-stone-900 mb-3">文字資料來源</h3><ul class="space-y-2 text-stone-700"><li><a href="https://www.tshs.ntpc.gov.tw/files/file_pool/1/0M129647813827932684/Fort%20San%20Domingo%202022.pdf" target="_blank" rel="noopener noreferrer" class="underline text-heritage-700 hover:text-heritage-900 break-words">新北市立淡水古蹟博物館：Fort San Domingo 導覽摺頁（PDF）</a></li><li><a href="https://www.moc.gov.tw/en/information_251_149270.html" target="_blank" rel="noopener noreferrer" class="underline text-heritage-700 hover:text-heritage-900 break-words">文化部：淡水古蹟博物館簡介</a></li><li><a href="https://www.moc.gov.tw/EN/information_130_75061.html" target="_blank" rel="noopener noreferrer" class="underline text-heritage-700 hover:text-heritage-900 break-words">文化部：淡水紅毛城及其周遭歷史建築群</a></li><li><a href="https://en.wikipedia.org/wiki/Fort_Santo_Domingo" target="_blank" rel="noopener noreferrer" class="underline text-heritage-700 hover:text-heritage-900 break-words">維基百科：Fort Santo Domingo</a></li><li><a href="https://taipeitimes.com/News/feat/archives/2021/06/27/2003759866" target="_blank" rel="noopener noreferrer" class="underline text-heritage-700 hover:text-heritage-900 break-words">台北時報：〈Taiwan in Time: Fort San Domingo: do not enter〉</a></li></ul></div>
+    <div><h3 class="font-bold text-stone-900 mb-3">圖片來源（Wikimedia Commons）</h3><ul class="space-y-2 text-stone-700"><li><span>1. 紅毛城主樓</span>：<a href="https://commons.wikimedia.org/wiki/File:Fort_Santo_Domingo,_New_Taipei,_Jan_2025_(3).jpg" target="_blank" rel="noopener noreferrer" class="underline text-heritage-700 hover:text-heritage-900 break-all">Fort Santo Domingo, New Taipei, Jan 2025 (3).jpg</a></li><li><span>2. 英國領事官邸</span>：<a href="https://commons.wikimedia.org/wiki/File:Residence_santo_domingo.jpg" target="_blank" rel="noopener noreferrer" class="underline text-heritage-700 hover:text-heritage-900 break-all">Residence santo domingo.jpg</a></li><li><span>3. 紅毛城全景</span>：<a href="https://commons.wikimedia.org/wiki/File:Official_consulate_fort_santo_domingo.jpg" target="_blank" rel="noopener noreferrer" class="underline text-heritage-700 hover:text-heritage-900 break-all">Official consulate fort santo domingo.jpg</a></li><li><span>4. 淡水河畔</span>：<a href="https://commons.wikimedia.org/wiki/File:View_at_Tansui.jpg" target="_blank" rel="noopener noreferrer" class="underline text-heritage-700 hover:text-heritage-900 break-all">View at Tansui.jpg</a></li><li><a href="https://commons.wikimedia.org/wiki/Category:Fort_Santo_Domingo" target="_blank" rel="noopener noreferrer" class="underline text-heritage-700 hover:text-heritage-900 break-words">Wikimedia Commons 分類頁：Fort Santo Domingo</a></li></ul>
+    <p class="text-xs text-stone-500 mt-4 leading-relaxed">圖片取自 Wikimedia Commons；作者與授權條件（如 CC BY-SA）請以各檔案頁面標示為準，轉載時請依其規定標註。</p></div>
+  </div>
+</section>
+
+</div>
+<footer class="border-t border-stone-200 pt-12 pb-8 text-stone-500 text-sm">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+    <div><h3 class="font-bold text-stone-800 mb-3">紅18鈴叮</h3><p class="text-xs leading-relaxed">「紅磚映古堡，土毛利展風光——一起探索紅毛城」數位展覽企劃，結合歷史文化與現代科技。</p></div>
+    <div><h3 class="font-bold text-stone-800 mb-3">專案成員</h3><p class="text-xs">林家禾、張致愷、邱俞皓、王苗蓁、許俊翔、楊傑宇</p></div>
+    <div><h3 class="font-bold text-stone-800 mb-3">資料來源與致謝</h3><p class="text-xs">淡水古蹟博物館、文化部、Wikimedia Commons。</p><a href="#sources" class="text-xs underline text-heritage-700">查看完整來源與連結</a></div>
+  </div>
+  <div class="border-t border-stone-200 pt-6 text-center text-xs text-stone-400">&copy; 2026 紅毛城數位展覽專案團隊. All rights reserved.</div>
+</footer>
+</main>
+
+<script>
+// 圖片載入失敗時，顯示磚紅色底，避免破圖
+document.querySelectorAll('img').forEach(img => {
+  const fail = () => { img.style.display = 'none'; img.parentElement.classList.add('bg-gradient-to-br','from-heritage-300','to-heritage-700'); };
+  if (img.complete && img.naturalWidth === 0) fail(); else img.addEventListener('error', fail, { once: true });
+});
+</script>
+<script>
+// 分頁切換：網址 #heritage、#project … 對應各頁；#history 等段落網址會自動切到所屬頁並捲動
+(function(){
+  const pages=[...document.querySelectorAll('[data-page]')];
+  const hero=document.querySelector('[data-home-only]');
+  const main=document.querySelector('main');
+  function route(){
+    const id=decodeURIComponent(location.hash.slice(1))||'home';
+    let el=document.getElementById(id);
+    let page=el&&el.closest('[data-page]');
+    if(!page){page=document.getElementById('home');el=null;}
+    pages.forEach(p=>p.classList.toggle('hidden',p!==page));
+    const home=page.id==='home';
+    if(hero)hero.classList.toggle('hidden',!home);
+    main.style.paddingTop=home?'4rem':'8rem';
+    document.querySelectorAll('[data-nav]').forEach(a=>{
+      const on=a.dataset.nav===page.id;
+      a.classList.toggle('text-heritage-300',on);
+      on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+    });
+    document.getElementById('mobile-menu')?.classList.add('hidden');
+    if(el&&el!==page)el.scrollIntoView();else window.scrollTo(0,0);
+  }
+  addEventListener('hashchange',route);
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',route);else route();
+})();
+</script>
+<script>
+/* 中 / English / 日本語 */
+(function () {
+  // [中文原文, English, 日本語]
+  const D = [
+    ["紅磚映古堡，土毛利展風光——一起探索紅毛城 | 數位展覽企劃", "Red Bricks, Old Fort, Living Heritage — Explore Fort San Domingo | Digital Exhibition Plan", "赤レンガの古城、歴史の風景へ――紅毛城を探訪しよう｜デジタル展覧会企画"],
+    ["紅磚映古堡，土毛利展風光", "Red bricks frame the old fort, heritage on display", "赤レンガが映える古城、歴史の風景"],
+    ["——一起探索紅毛城", "— Discover Fort San Domingo", "――紅毛城を探訪しよう"],
+    ["開啟選單", "Open menu", "メニューを開く"],
+    ["主題介紹", "Theme", "テーマ紹介"],
+    ["古蹟深度導覽", "Heritage Guide", "史跡ガイド"],
+    ["實景相簿", "Gallery", "フォトギャラリー"],
+    ["專案成員", "Team", "メンバー"],
+    ["專案範疇", "Scope", "プロジェクト範囲"],
+    ["規劃時程", "Schedule", "スケジュール"],
+    ["目標客群", "Audience", "ターゲット"],
+    ["交通指南", "Getting There", "アクセス"],
+    ["風險管理", "Risks", "リスク管理"],
+    ["互動遊戲", "Game", "ゲーム"],
+    ["立即體驗", "Play now", "今すぐ体験"],
+    ["國家一級古蹟 · 沉浸式數位展覽企劃", "National First-Class Heritage Site · Immersive Digital Exhibition", "国定第一級史跡 · 没入型デジタル展覧会企画"],
+    ["從西班牙聖多明哥城、荷蘭紅毛城到英國領事館，跨越數百年歷史歲月，結合現代數位互動科技，帶您身臨其境探索淡水河畔的文化寶藏。", "From the Spanish Fort San Domingo and the Dutch “Red Hair Castle” to the British consulate, this exhibition spans centuries of history and uses interactive digital technology to bring the cultural treasures of the Tamsui riverside to life.", "スペインのサント・ドミンゴ城、オランダの紅毛城、そして英国領事館へ。数百年の歴史をたどり、最新のデジタル技術で淡水河畔の文化遺産を体感できます。"],
+    ["探索展覽內容", "Explore the exhibition", "展示内容を見る"],
+    ["古蹟實景相簿", "Photo gallery", "史跡フォト"],
+    ["專案主題介紹與時空背景", "Project Theme and Historical Background", "プロジェクトのテーマと歴史的背景"],
+    ["紅磚映古堡，土毛利展風光——深入探索淡水歷史與未來展覽藍圖。", "Red bricks frame the old fort — a deep look at Tamsui’s history and the future exhibition blueprint.", "赤レンガの古城――淡水の歴史と未来の展覧会構想を深く探ります。"],
+    ["主題地點：紅毛城 + 英國領事館", "Location: Fort San Domingo + British Consulate", "舞台：紅毛城＋英国領事館"],
+    ["本專案聚焦於淡水最具代表性的國家一級古蹟「紅毛城」與「前清英國領事官邸」，結合在地歷史、建築特色與現代數位科技展示。", "This project focuses on Tamsui’s most representative first-class heritage sites, Fort San Domingo and the former British Consular Residence, combining local history, architecture and modern digital display.", "淡水を代表する国定第一級史跡「紅毛城」と「旧清朝時代の英国領事官邸」を取り上げ、地域の歴史や建築の特色を最新のデジタル技術で紹介します。"],
+    ["發展時間：1964年至今與 2027 年規劃", "Timeline: from 1964 to today, with 2027 plans", "年表：1964年から現在、そして2027年の計画"],
+    ["發展時間：1980年收回至今與 2027 年規劃", "Timeline: reclaimed in 1980 to today, with 2027 plans", "年表：1980年の返還から現在、そして2027年の計画"],
+    ["自 1964 年政府收回管理並正式開放參觀以來，經歷多次展覽更新。本專案同時規劃展望至 2027 年的數位展覽升級方案，擺脫過時單調的傳統展示。", "Since the government took over management and opened the site to visitors, the exhibitions have been updated several times. This project also plans a digital upgrade through 2027, moving beyond dated, one-way displays.", "政府が管理を引き継ぎ一般公開して以来、展示は何度も更新されてきました。本プロジェクトは2027年までのデジタル展示の刷新も計画し、単調な従来型展示からの脱却を目指します。"],
+    ["自 1980 年政府收回管理並於 1984 年正式開放參觀以來，經歷多次展覽更新。本專案同時規劃展望至 2027 年的數位展覽升級方案，擺脫過時單調的傳統展示。", "Since the government reclaimed the site in 1980 and opened it to visitors in 1984, the exhibitions have been updated several times. This project also plans a digital upgrade through 2027, moving beyond dated, one-way displays.", "1980年に政府が返還を受け、1984年に一般公開されて以来、展示は何度も更新されてきました。本プロジェクトは2027年までのデジタル展示の刷新も計画し、単調な従来型展示からの脱却を目指します。"],
+    ["紅毛城與英國領事館深度導覽", "In-Depth Guide to Fort San Domingo and the British Consulate", "紅毛城と英国領事館の詳細ガイド"],
+    ["探索百年古蹟的建築工藝、軍事防衛與中西合璧的歷史足跡。", "Explore the craftsmanship, military defenses and East-meets-West history of these century-old landmarks.", "百年を超える史跡の建築技術、防衛設備、東西が融合した歴史をたどります。"],
+    ["軍事堡壘", "Military fortress", "軍事要塞"],
+    ["1. 淡水紅毛城（主樓）", "1. Fort San Domingo (Main Building)", "1. 淡水紅毛城（主楼）"],
+    ["紅毛城最早可追溯至 1629 年由", "The site dates back to 1629, when the", "紅毛城の起源は1629年、"],
+    ["西班牙人", "Spanish", "スペイン人"],
+    ["興建的「聖多明哥城」(Fort San Domingo)。1642 年荷蘭人擊退西班牙人後在原址附近重建石造堅固城堡，因當時民間稱荷蘭人為「紅毛」，故俗稱「紅毛城」。", "built “Fort San Domingo.” After the Dutch drove out the Spanish in 1642, they rebuilt a sturdy stone fortress nearby. Locals called the Dutch “red-haired” (hongmao), hence the name “Red Hair Castle.”", "が築いた「サント・ドミンゴ城」にさかのぼります。1642年にオランダ人がスペイン人を退け、近くに堅固な石造の城を再建しました。当時の人々はオランダ人を「紅毛」と呼んだため、「紅毛城」と呼ばれるようになりました。"],
+    ["外石內磚厚實牆體：", "Thick stone-and-brick walls:", "石とレンガの厚い壁："],
+    ["主堡牆壁厚達數公尺，具備極佳抗砲火與防衛能力。", "The main keep’s walls are several meters thick, offering excellent protection against cannon fire.", "主塔の壁は厚さ数メートルあり、砲撃に強い優れた防御力を備えています。"],
+    ["穹窿構造：", "Vaulted construction:", "ヴォールト構造："],
+    ["內部採半圓筒形穹窿構造，上下垂直交叉使整體結構更加穩固。", "Semi-cylindrical vaults cross vertically inside, making the whole structure more stable.", "内部は半円筒形のヴォールトが上下に交差し、構造全体を安定させています。"],
+    ["英國增建防衛：", "British defensive additions:", "英国による防衛設備の増築："],
+    ["19世紀租借時期於屋頂增設角樓與雉堞，供士兵掩護與居高臨下迎敵。", "During the 19th-century lease, corner turrets and battlements were added to the roof so soldiers could take cover and defend from above.", "19世紀の租借期に屋上へ角楼と胸壁が増設され、兵士が身を隠しながら高所から迎え撃てるようになりました。"],
+    ["殖民地樣式洋樓", "Colonial-style mansion", "コロニアル様式の洋館"],
+    ["2. 前清英國領事官邸", "2. Former British Consular Residence", "2. 旧英国領事官邸"],
+    ["自 1858 年淡水開港後，英國於 1867 年租借紅毛城作為領事館，並於 1891 年在旁增建兩層樓的", "After Tamsui opened as a treaty port in 1858, Britain leased the fort in 1867 as its consulate and, in 1891, added a two-story", "1858年に淡水が開港すると、英国は1867年に紅毛城を租借して領事館とし、1891年にその隣へ2階建ての"],
+    ["英國領事官邸", "British Consular Residence", "英国領事官邸"],
+    ["，展現維多利亞時代洋樓美學。", ", showing off Victorian-era architecture.", "を増築しました。ヴィクトリア朝の洋館の美しさを今に伝えています。"],
+    ["中西合璧工藝：", "East-meets-West craft:", "東西融合の技法："],
+    ["中國紅磚結合閩南紅瓦與維多利亞紅磚拱廊（Verandah）。", "Chinese red brick combines with Minnan red roof tiles and a Victorian brick arcade (veranda).", "中国の赤レンガに閩南の赤瓦、ヴィクトリア様式のレンガ造りアーチ回廊（ベランダ）を組み合わせています。"],
+    ["吉祥裝飾細節：", "Auspicious details:", "縁起のよい装飾："],
+    ["綠釉花瓶欄杆取「平平安安」寓意，底座設有「錢紋」通氣孔。", "Green-glazed vase balustrades symbolize peace and safety, and the bases have coin-pattern vents.", "緑釉の花瓶形の欄干は「平安」を意味し、基部には銭紋の通気孔があります。"],
+    ["先進生活設施：", "Advanced amenities:", "先進的な生活設備："],
+    ["採用防火波浪鐵板拱與工字鐵樑，並設有「僕役呼叫鈴」總機。", "Fire-resistant corrugated iron arches and I-beams were used, along with a “servant call bell” switchboard.", "耐火性の波形鉄板アーチとH形鋼を採用し、「使用人呼び出しベル」の交換盤も備えていました。"],
+    ["3. 園區亮點：「南門」中式古城門", "3. Highlight: the Chinese-style “South Gate”", "3. 見どころ：中国式の城門「南門」"],
+    ["位於紅毛城園區入口處，是清初修建紅毛城圍牆時同期以觀音山石條堆砌而成的中式古城門，門額上題有「南門」二字，見證了不同政權接管此地的歷史足跡。", "At the entrance of the grounds, this Chinese-style gate was built from Guanyin Mountain stone blocks when the Qing rebuilt the fort walls. The inscription “South Gate” marks the many powers that have held this place.", "敷地の入口にある中国式の城門で、清の時代に城壁を修築した際、観音山の石材で築かれました。門額の「南門」の文字は、この地を治めた政権の移り変わりを物語っています。"],
+    ["淡水紅毛城古蹟實景圖輯", "Photo Collection of Fort San Domingo", "淡水紅毛城フォトコレクション"],
+    ["堅固紅磚古堡、典雅維多利亞洋樓與淡水河畔風光。", "A sturdy red-brick fort, an elegant Victorian mansion and the Tamsui riverside.", "堅固な赤レンガの古城、優美なヴィクトリア様式の洋館、淡水河畔の風景。"],
+    ["1. 紅毛城主樓", "1. Fort main building", "1. 紅毛城の主楼"],
+    ["紅毛城主樓", "Fort main building", "紅毛城の主楼"],
+    ["厚實牆體與經典紅磚，見證西班牙與荷蘭百年滄桑。", "Thick walls and classic red brick bear witness to centuries of Spanish and Dutch history.", "厚い壁と赤レンガが、スペイン・オランダ時代の百年の歴史を物語ります。"],
+    ["2. 英國領事官邸", "2. British Consular Residence", "2. 英国領事官邸"],
+    ["典雅拱廊與尖斜屋頂，展現19世紀洋樓建築美學。", "Graceful arcades and a pitched roof showcase 19th-century architecture.", "優美なアーチ回廊と傾斜屋根が、19世紀の洋館建築の魅力を伝えます。"],
+    ["3. 紅毛城內部", "3. Fort interior", "3. 紅毛城の内部"],
+    ["古堡內部陳設與數位展示空間。", "The fort’s interior displays and digital exhibition space.", "古城内部の展示とデジタル展示スペース。"],
+    ["4. 淡水夕陽", "4. Tamsui sunset", "4. 淡水の夕日"],
+    ["地勢高亢視野遼闊，遠眺壯麗淡水河落日。", "From high ground with wide views, watch the sun set over the Tamsui River.", "高台からの広い眺めで、淡水河に沈む壮大な夕日を望めます。"],
+    ["專案成員、角色與貢獻比例", "Team, Roles and Contributions", "メンバー・役割・貢献度"],
+    ["本團隊由 6 位成員組成，各司其職發揮專業所長，從專案管理、需求分析、系統架構到 UI/UX 設計與 QA 測試全面涵蓋。", "Our six members each bring their own expertise, covering project management, requirements analysis, system architecture, UI/UX design and QA testing.", "6名のメンバーがそれぞれの専門性を活かし、プロジェクト管理、要件分析、システム設計、UI/UXデザイン、QAテストまでを担当しています。"],
+    ["PM 專案經理", "PM · Project Manager", "PM・プロジェクトマネージャー"],
+    ["統籌進度、分派工作、協調溝通與確保如期交付。", "Oversees progress, assigns tasks, coordinates communication and ensures on-time delivery.", "進行管理、タスク分担、調整を行い、期限内の納品を確保します。"],
+    ["貢獻比例：17%", "Contribution: 17%", "貢献度：17%"],
+    ["貢獻比例：33%", "Contribution: 33%", "貢献度：33%"],
+    ["貢獻比例：16%", "Contribution: 16%", "貢献度：16%"],
+    ["BA 需求分析", "BA · Business Analysis", "BA・要件分析"],
+    ["收集需求、分析問題、確認功能與避免需求不清。", "Gathers requirements, analyzes problems and confirms features to avoid unclear needs.", "要望の収集、課題の分析、機能の確認を行い、要件の曖昧さを防ぎます。"],
+    ["SA 系統架構", "SA · System Architecture", "SA・システム設計"],
+    ["擬定系統架構、功能與流程邏輯，確保系統正常運作。", "Defines the architecture, features and process logic so the system runs correctly.", "システム構成、機能、処理の流れを設計し、正常な動作を確保します。"],
+    ["UI/UX 設計與記錄", "UI/UX Design & Records", "UI/UXデザイン・記録"],
+    ["介面設計、操作流程、會議記錄與 AI Log 管理。", "Interface design, user flows, meeting minutes and AI Log management.", "画面設計、操作フロー、議事録、AIログの管理を担当します。"],
+    ["：QA 品質與設計（測試功能、找出錯並回報）", ": QA & quality (tests features, finds bugs and reports them)", "：QA・品質管理（機能テスト、不具合の発見と報告）"],
+    ["PM 排班與輪值表記錄", "PM Rotation Record", "PM当番表の記録"],
+    ["專案執行期間由 PM 與副 PM 輪值督導進度與會議紀錄。", "During the project, the PM and deputy PM take turns overseeing progress and meeting minutes.", "プロジェクト期間中は、PMと副PMが交代で進捗管理と議事録を担当します。"],
+    ["初期排班", "Early phase", "初期担当"],
+    ["負責前期需求發想、MEMO 整理與初步架構確立。", "Handles early ideation, memo organization and the initial structure.", "初期のアイデア出し、メモの整理、構成の骨子づくりを担当しました。"],
+    ["張致愷 (副 PM)", "張致愷 (Deputy PM)", "張致愷（副PM）"],
+    ["中期排班", "Mid phase", "中期担当"],
+    ["負責進度追蹤、問題釐清與協同組員分工。", "Tracks progress, clarifies issues and coordinates the team’s division of work.", "進捗の追跡、課題の整理、メンバー間の分担調整を担当します。"],
+    ["* 完整排班表配合課堂進度每週滾動式調整。", "* The full rotation is adjusted weekly to match class progress.", "※ 完全な当番表は授業の進度に合わせて毎週調整します。"],
+    ["專案目標與範疇界定 (Scope)", "Project Goals and Scope", "プロジェクトの目標と範囲"],
+    ["釐清本次數位展覽的開發核心與明確排除項目。", "What the digital exhibition focuses on, and what it clearly leaves out.", "今回のデジタル展覧会の中核と、明確に除外する項目を整理します。"],
+    ["本次專案要做 (Included)", "In scope (Included)", "今回やること（対象）"],
+    ["結合淡水地方歷史與展品", "Link Tamsui’s local history with exhibits", "淡水の地域史と展示物を結びつける"],
+    ["深入挖掘紅毛城與英國領事館文史，增加互動性與趣味性。", "Dig into the history of the fort and consulate, making it more interactive and fun.", "紅毛城と英国領事館の歴史を掘り下げ、双方向で楽しめる内容にします。"],
+    ["打造沉浸式數位展覽網頁", "Build an immersive digital exhibition site", "没入型のデジタル展示サイトを作る"],
+    ["以 Vibe Coding 打造高質感網頁介面，支援行動裝置與電腦。", "A polished web interface built with vibe coding, for both mobile and desktop.", "Vibe Codingで質の高いWebインターフェースを作り、スマホとPCに対応します。"],
+    ["本次專案不做 (Excluded)", "Out of scope (Excluded)", "今回やらないこと（対象外）"],
+    ["避免過於單調的傳統展品", "No dull, traditional exhibits", "単調な従来型展示は避ける"],
+    ["拒絕死板無互動的圖文看板，全面升級數位化體驗。", "No rigid, non-interactive text panels — the experience goes fully digital.", "動きのない文字パネルはやめ、体験をデジタルへ全面刷新します。"],
+    ["不盲目擴充戶外展示區硬體", "No rushed outdoor hardware expansion", "屋外展示設備はむやみに増設しない"],
+    ["專注於核心網頁數位展覽與互動設計，不涉入過於龐大之土木工程。", "We focus on the web exhibition and interaction design, not large construction work.", "Web展示とインタラクション設計に集中し、大規模な土木工事には踏み込みません。"],
+    ["規劃時程與進度", "Schedule and Progress", "スケジュールと進捗"],
+    ["專案為期 1 個月，採敏捷迭代開發與分工推進。", "A one-month project using agile iterations and divided responsibilities.", "期間は1か月。アジャイルな反復開発と分担で進めます。"],
+    ["第 1 週：需求收集與主題確立", "Week 1: Requirements and theme", "第1週：要件収集とテーマ決定"],
+    ["收集歷史文獻、定義專案範圍與架構", "Collect historical sources, define scope and structure", "歴史資料の収集、範囲と構成の定義"],
+    ["已完成", "Done", "完了"],
+    ["第 2 週：BA 需求分析與 SA 系統架構", "Week 2: Business analysis and system architecture", "第2週：要件分析とシステム設計"],
+    ["擬定系統架構與功能流程", "Define the architecture and feature flow", "システム構成と機能フローの策定"],
+    ["進行中", "In progress", "進行中"],
+    ["第 3-4 週：UI/UX 設計、開發與 QA 測試", "Weeks 3–4: UI/UX design, development and QA", "第3〜4週：UI/UXデザイン・開発・QAテスト"],
+    ["網頁實作、除錯回報與成果驗收", "Build the site, report bugs, accept the results", "Webの実装、不具合報告、成果の検収"],
+    ["待展開", "Upcoming", "これから"],
+    ["交通指南與數據資料", "Getting There and Supporting Data", "アクセスとデータ"],
+    ["交通方式", "How to get there", "交通手段"],
+    ["從淡水捷運站出發轉乘", "From Tamsui MRT Station, take bus", "淡水駅（MRT）から"],
+    ["紅26", "Red 26", "紅26"],
+    ["公車，或搭乘 757, 837, 857, 836, 870, 873 號公車，亦可騎乘 YouBike 前往紅毛城。", ", or buses 757, 837, 857, 836, 870 or 873. You can also ride a YouBike to Fort San Domingo.", "番のバスに乗り換えるか、757・837・857・836・870・873番のバスを利用。YouBikeでも行けます。"],
+    ["數據與佐證資料", "Data and supporting evidence", "データと根拠資料"],
+    ["依據淡水觀光人潮統計與實地勘查，傳統古蹟展覽缺乏互動，本專案透過數位展覽有效提升遊客停留時間與學習成效。", "Tamsui visitor statistics and on-site surveys show that traditional heritage exhibits lack interactivity. This project uses a digital exhibition to lengthen visits and improve learning.", "淡水の観光客統計と現地調査から、従来の史跡展示には双方向性が欠けていることが分かりました。デジタル展示で滞在時間と学習効果の向上を図ります。"],
+    ["目標客群 (主要與次要)", "Target Audience (Primary and Secondary)", "ターゲット層（主・副）"],
+    ["主要客群 (Primary)", "Primary audience", "主なターゲット"],
+    ["國小學生", "Elementary school students", "小学生"],
+    ["（校外教學與文史教育）、", " (field trips and history education), ", "（校外学習・歴史教育）、"],
+    ["來淡水觀光的外國人", "foreign tourists visiting Tamsui", "淡水を訪れる外国人観光客"],
+    ["（國際旅客導覽需求）。", " (guidance for international visitors).", "（外国人向けガイドのニーズ）。"],
+    ["次要客群 (Secondary)", "Secondary audience", "副次的なターゲット"],
+    ["旅遊公司", "Travel agencies", "旅行会社"],
+    ["（尋求數位行程合作）、", " (seeking digital itinerary partnerships), ", "（デジタル旅程での連携を求める）、"],
+    ["專業導覽團隊", "professional guide teams", "専門ガイドチーム"],
+    ["（文史工作者與解說員）。", " (heritage workers and interpreters).", "（郷土史の専門家や解説員）。"],
+    ["AI 工具揭露與資料來源", "AI Disclosure and Sources", "AIツールの開示と出典"],
+    ["本專案嚴格遵循規範，記錄 AI 使用歷程與會議記錄，並參考官方古蹟文獻。", "We follow the rules strictly, recording AI use and meeting minutes, and referring to official heritage documents.", "規定を守り、AIの利用履歴と議事録を記録し、公式の史跡資料を参照しています。"],
+    ["AI 記錄 (AI Log)：", "AI Log:", "AIログ："],
+    ["用於程式碼協同生成與資料檢索。", "Used for co-writing code and searching information.", "コードの共同生成と情報検索に使用。"],
+    ["資料來源：", "Sources:", "出典："],
+    ["淡水古蹟博物館、新北市觀光旅遊網與團隊田野調查。", "Tamsui Historical Museum, New Taipei City tourism website and the team’s field research.", "淡水古蹟博物館、新北市観光旅遊網、チームの現地調査。"],
+    ["記錄人：王苗蓁 / 團隊協同", "Recorded by: 王苗蓁 / the team", "記録者：王苗蓁／チーム共同"],
+    ["風險管理與應對資源", "Risk Management and Resources", "リスク管理と対応リソース"],
+    ["潛在風險識別", "Identified risks", "想定されるリスク"],
+    ["組員不來上課、每週投入時間不足。", "Members skip class or can’t put in enough hours each week.", "メンバーが授業に出ない、毎週の作業時間が足りない。"],
+    ["個人能力與可配合時間有限。", "Limited individual skills and availability.", "個人の能力と対応できる時間に限りがある。"],
+    ["地理位置交通不便、戶外多雨多蚊蟲。", "Hard-to-reach location; rainy, mosquito-prone outdoors.", "立地の交通が不便で、屋外は雨と蚊が多い。"],
+    ["展覽內容互動性低且一成不變。", "Exhibit content that is static and not interactive.", "展示内容が単調で双方向性が低い。"],
+    ["應對資源與解決方案", "Resources and solutions", "対応リソースと解決策"],
+    ["利用 AI 工具輔助查詢資料與加速開發。", "Use AI tools to speed up research and development.", "AIツールで調査と開発を効率化する。"],
+    ["組員彈性分工與線上協調克服時間限制。", "Flexible task sharing and online coordination to work around time limits.", "柔軟な分担とオンライン調整で時間の制約を乗り越える。"],
+    ["設計豐富數位互動展覽與解謎遊戲提升趣味。", "Design rich interactive exhibits and puzzle games to make it fun.", "豊富なデジタル展示と謎解きゲームで楽しさを高める。"],
+    ["紅毛城歷史探索闖關遊戲", "Fort San Domingo History Quest", "紅毛城・歴史探検クイズ"],
+    ["活動主題：", "Theme:", "テーマ："],
+    ["紅毛城數位尋寶解謎——跟著古蹟歷史小學堂，一起闖關拿通關密語！", "A digital treasure hunt — follow the heritage history lessons and clear each stage to get the secret passcode!", "デジタル宝探し――史跡の歴史ミニ講座をたどってステージをクリアし、合言葉をゲットしよう！"],
+    ["重新挑戰闖關遊戲", "Play again", "もう一度挑戦"],
+    ["「紅磚映古堡，土毛利展風光——一起探索紅毛城」數位展覽企劃，結合歷史文化與現代科技。", "“Red bricks frame the old fort — Discover Fort San Domingo,” a digital exhibition plan combining history, culture and modern technology.", "「赤レンガの古城、歴史の風景へ――紅毛城を探訪しよう」。歴史文化と最新技術を組み合わせたデジタル展覧会企画です。"],
+    ["資料來源與致謝", "Sources and Thanks", "出典と謝辞"],
+    ["淡水古蹟博物館、新北市觀光旅遊網、Wikimedia Commons 圖片庫。", "Tamsui Historical Museum, New Taipei City tourism website, Wikimedia Commons.", "淡水古蹟博物館、新北市観光旅遊網、Wikimedia Commons。"],
+    ["© 2026 紅毛城數位展覽專案團隊. All rights reserved.", "© 2026 Fort San Domingo Digital Exhibition Team. All rights reserved.", "© 2026 紅毛城デジタル展覧会プロジェクトチーム. All rights reserved."],
+    ["3. 紅毛城全景", "3. The fort overview", "3. 紅毛城の全景"],
+    ["紅毛城古堡（安東尼堡）外觀，是台灣現存最古老的建築之一。", "The fort (Fort Anthonio) is one of the oldest surviving buildings in Taiwan.", "紅毛城（アントニオ砦）は、台湾に現存する最古級の建築のひとつです。"],
+    ["4. 淡水河畔", "4. Tamsui riverside", "4. 淡水河畔"],
+    ["紅毛城位於淡水河口的高地，視野遼闊。", "The fort stands on high ground at the Tamsui River estuary with wide views.", "紅毛城は淡水河口を見下ろす高台に立ち、眺望が開けています。"],
+    ["淡水古蹟博物館、文化部、Wikimedia Commons。", "Tamsui Historical Museum, Ministry of Culture, Wikimedia Commons.", "淡水古蹟博物館、文化部、Wikimedia Commons。"],
+    ["查看完整來源與連結", "See full sources and links", "出典とリンクの一覧を見る"],
+    ["資料來源與圖片授權", "Sources and Image Credits", "出典と画像クレジット"],
+    ["文字內容的史實依據下列資料整理；點選連結可查看原文。", "The historical facts on this site are compiled from the sources below. Click a link to read the original.", "本サイトの歴史的事実は以下の資料をもとに整理しています。リンクから原文を確認できます。"],
+    ["文字資料來源", "Text sources", "テキストの出典"],
+    ["圖片來源（Wikimedia Commons）", "Image sources (Wikimedia Commons)", "画像の出典（Wikimedia Commons）"],
+    ["圖片取自 Wikimedia Commons；作者與授權條件（如 CC BY-SA）請以各檔案頁面標示為準，轉載時請依其規定標註。", "Images come from Wikimedia Commons. Authors and license terms (e.g., CC BY-SA) are as shown on each file page; please credit them accordingly when reusing.", "画像はWikimedia Commonsから取得しています。作者とライセンス（CC BY-SAなど）は各ファイルページの表記に従い、再利用時は規定どおり表示してください。"],
+    ["新北市立淡水古蹟博物館：Fort San Domingo 導覽摺頁（PDF）", "Tamsui Historical Museum: Fort San Domingo leaflet (PDF)", "淡水古蹟博物館：紅毛城リーフレット（PDF）"],
+    ["文化部：淡水古蹟博物館簡介", "Ministry of Culture: Tamsui Historical Museum", "文化部：淡水古蹟博物館の紹介"],
+    ["文化部：淡水紅毛城及其周遭歷史建築群", "Ministry of Culture: Fort San Domingo and surrounding historic buildings", "文化部：淡水紅毛城と周辺の歴史的建造物群"],
+    ["維基百科：Fort Santo Domingo", "Wikipedia: Fort Santo Domingo", "ウィキペディア：Fort Santo Domingo"],
+    ["台北時報：〈Taiwan in Time: Fort San Domingo: do not enter〉", "Taipei Times: “Taiwan in Time: Fort San Domingo: do not enter”", "台北タイムズ：「Taiwan in Time: Fort San Domingo: do not enter」"],
+    ["Wikimedia Commons 分類頁：Fort Santo Domingo", "Wikimedia Commons category: Fort Santo Domingo", "Wikimedia Commonsカテゴリ：Fort Santo Domingo"],
+    ["首頁", "Home", "ホーム"],
+    ["古蹟導覽", "Heritage Guide", "史跡ガイド"],
+    ["專案企劃", "Project Plan", "プロジェクト企画"],
+    ["客群與風險", "Audience & Risks", "ターゲットとリスク"],
+    ["資料來源", "Sources", "出典"],
+    ["探索網站", "Explore the site", "サイトを探索"],
+    ["紅毛城主樓、英國領事官邸與南門的歷史與建築，附實景相簿。", "History and architecture of the fort, the consular residence and the South Gate, with a photo gallery.", "紅毛城の主楼、英国領事官邸、南門の歴史と建築を、フォトギャラリーとともに紹介。"],
+    ["團隊分工、專案範疇、時程與交通資訊。", "Team roles, project scope, schedule and travel info.", "チームの役割、プロジェクト範囲、スケジュール、アクセス情報。"],
+    ["目標客群、AI 工具揭露與風險管理。", "Target audience, AI disclosure and risk management.", "ターゲット層、AIツールの開示、リスク管理。"],
+    ["用 4 個小題目測試你對紅毛城的了解。", "Test what you know about Fort San Domingo with four questions.", "4つの問題で紅毛城の知識を試そう。"],
+    ["文字資料與圖片出處、授權說明。", "Where the text and images come from, with license notes.", "文章と画像の出典、ライセンスの説明。"],
+    ["語音導覽", "Audio guide", "音声ガイド"]
+  ];
+
+  // ---- 遊戲題目與介面文字 ----
+  window.QUIZ = {
+    zh: [
+      { q: "淡水紅毛城最早是由哪個國家的人在 1629 年興建的？", o: ["西班牙人", "荷蘭人", "英國人", "日本人"], a: 0, n: "1629 年西班牙人建了「聖多明哥城」，荷蘭人後來重建。" },
+      { q: "為什麼紅毛城被稱為「紅毛」城？", o: ["因為城牆漆成紅色", "早期稱荷蘭人為紅毛", "因為屋頂是紅瓦", "英國領事喜歡紅色"], a: 1, n: "民間稱荷蘭人為「紅毛」。" },
+      { q: "英國領事官邸是哪一年增建的？", o: ["1629 年", "1858 年", "1891 年", "1972 年"], a: 2, n: "1891 年增建，展現維多利亞時代洋樓風格。" },
+      { q: "領事官邸欄杆的綠釉花瓶，取什麼吉祥寓意？", o: ["財源廣進", "平平安安", "步步高升", "福壽雙全"], a: 1, n: "花瓶的「瓶」與「平」同音。" }
+    ],
+    en: [
+      { q: "Which people first built Fort San Domingo in Tamsui in 1629?", o: ["The Spanish", "The Dutch", "The British", "The Japanese"], a: 0, n: "The Spanish built “Fort San Domingo” in 1629; the Dutch later rebuilt it." },
+      { q: "Why is it called the “Red Hair” Castle?", o: ["Its walls were painted red", "Locals once called the Dutch “red-haired”", "Its roof tiles are red", "The British consul loved red"], a: 1, n: "Locals called the Dutch “red-haired.”" },
+      { q: "In which year was the British Consular Residence added?", o: ["1629", "1858", "1891", "1972"], a: 2, n: "It was added in 1891 in Victorian style." },
+      { q: "What auspicious meaning do the green-glazed vase balustrades carry?", o: ["Great wealth", "Peace and safety", "Rising step by step", "Long life and fortune"], a: 1, n: "In Chinese, “vase” sounds like “peace.”" }
+    ],
+    ja: [
+      { q: "淡水の紅毛城の前身を1629年に築いたのはどの国の人々？", o: ["スペイン人", "オランダ人", "イギリス人", "日本人"], a: 0, n: "1629年にスペイン人が「サント・ドミンゴ城」を築き、のちにオランダ人が再建しました。" },
+      { q: "なぜ「紅毛」城と呼ばれるの？", o: ["城壁が赤く塗られていたから", "かつてオランダ人を「紅毛」と呼んだから", "屋根が赤瓦だから", "英国領事が赤を好んだから"], a: 1, n: "当時の人々はオランダ人を「紅毛」と呼んでいました。" },
+      { q: "英国領事官邸が増築されたのは何年？", o: ["1629年", "1858年", "1891年", "1972年"], a: 2, n: "1891年に増築され、ヴィクトリア朝様式の洋館です。" },
+      { q: "領事官邸の欄干にある緑釉の花瓶は、どんな縁起を表す？", o: ["商売繁盛", "平安無事", "出世", "長寿と幸福"], a: 1, n: "中国語で「瓶」と「平」は同じ発音です。" }
+    ]
+  };
+  const UI = {
+    zh: { prog: (n, t) => `第 ${n} / ${t} 題：`, ok: "答對了！", no: a => `答錯了，正確答案是「${a}」。`, next: "下一題", fin: "看成績", done: "挑戰完成！", score: (s, t) => `你的得分：${s} / ${t}` },
+    en: { prog: (n, t) => `Question ${n} of ${t}: `, ok: "Correct! ", no: a => `Not quite — the answer is “${a}.” `, next: "Next", fin: "See score", done: "Quiz complete!", score: (s, t) => `Your score: ${s} / ${t}` },
+    ja: { prog: (n, t) => `第${n}問 / ${t}問：`, ok: "正解！", no: a => `不正解。答えは「${a}」です。`, next: "次へ", fin: "結果を見る", done: "クリア！", score: (s, t) => `あなたの得点：${s} / ${t}` }
+  };
+
+  // ---- 翻譯引擎 ----
+  const norm = s => s.replace(/\s+/g, " ").trim();
+  const MAP = new Map(D.map(r => [norm(r[0]), { en: r[1], ja: r[2] }]));
+  const HTML_LANG = { zh: "zh-TW", en: "en", ja: "ja" };
+  const nodes = [];
+  const attrEls = [];
+  window.currentLang = "zh";
+
+  function collect() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        const p = n.parentElement;
+        if (!p || p.closest("script,style,#quiz-box") || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (w.nextNode()) nodes.push({ n: w.currentNode, zh: w.currentNode.nodeValue });
+    document.querySelectorAll("[alt],[aria-label]").forEach(el => {
+      attrEls.push({ el, alt: el.getAttribute("alt"), aria: el.getAttribute("aria-label") });
+    });
+  }
+  const zhTitle = document.title;
+
+  function tr(src, lang) {
+    if (lang === "zh") return src;
+    const hit = MAP.get(norm(src));
+    if (!hit) return src;
+    return src.match(/^\s*/)[0] + hit[lang] + src.match(/\s*$/)[0];
+  }
+
+  function setLang(lang) {
+    window.currentLang = lang;
+    document.documentElement.lang = HTML_LANG[lang];
+    nodes.forEach(o => { o.n.nodeValue = tr(o.zh, lang); });
+    attrEls.forEach(o => {
+      if (o.alt !== null) o.el.setAttribute("alt", tr(o.alt, lang));
+      if (o.aria !== null) o.el.setAttribute("aria-label", tr(o.aria, lang));
+    });
+    document.title = tr(zhTitle, lang);
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    document.querySelectorAll("[data-lang]").forEach(b => {
+      const on = b.dataset.lang === lang;
+      b.setAttribute("aria-pressed", on);
+      b.classList.toggle("bg-heritage-600", on);
+      b.classList.toggle("text-white", on);
+    });
+    resetQuiz();
+    document.dispatchEvent(new Event("langchange"));
+  }
+
+  function buildSwitcher() {
+    const box = document.createElement("div");
+    box.className = "flex items-center rounded-xl border border-white/20 overflow-hidden text-xs font-semibold";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "Language");
+    [["zh", "中"], ["en", "EN"], ["ja", "日"]].forEach(([code, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.lang = code;
+      b.textContent = label;
+      b.className = "px-3 py-2 hover:bg-white/10 transition";
+      b.onclick = () => setLang(code);
+      box.appendChild(b);
+    });
+    const slot = document.querySelector("header > div > div:last-child") || document.querySelector("header");
+    slot.insertBefore(box, slot.firstChild);
+  }
+
+  // ---- 遊戲 ----
+  let cur = 0, score = 0, locked = false;
+  const $ = id => document.getElementById(id);
+  const data = () => window.QUIZ[window.currentLang];
+  const ui = () => UI[window.currentLang];
+
+  function loadQuiz() {
+    locked = false;
+    const q = data()[cur];
+    $("question-text").textContent = ui().prog(cur + 1, data().length) + q.q;
+    $("result-message").classList.add("hidden");
+    const box = $("options-container");
+    box.innerHTML = "";
+    q.o.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt relative z-10 w-full text-left bg-white/10 hover:bg-white/20 p-3 rounded-xl text-sm transition border border-white/10 font-medium cursor-pointer";
+      b.style.touchAction = "manipulation";
+      b.textContent = opt;
+      b.onclick = () => choose(i);
+      box.appendChild(b);
+    });
+  }
+
+  function choose(i) {
+    if (locked) return;
+    locked = true;
+    const q = data()[cur];
+    document.querySelectorAll(".opt").forEach((b, idx) => {
+      b.disabled = true;
+      b.classList.remove("hover:bg-white/20");
+      b.style.cursor = "default";
+      if (idx === q.a) { b.style.setProperty("background-color", "rgba(5,150,105,.75)", "important"); b.style.borderColor = "#6ee7b7"; b.textContent = "✓ " + b.textContent; }
+      else if (idx === i) { b.style.setProperty("background-color", "rgba(225,29,72,.75)", "important"); b.style.borderColor = "#fda4af"; b.textContent = "✗ " + b.textContent; }
+      else b.style.opacity = ".5";
+    });
+    const ok = i === q.a;
+    if (ok) score++;
+    const msg = $("result-message");
+    msg.classList.remove("hidden");
+    msg.className = "mt-3 text-sm font-semibold " + (ok ? "text-emerald-300" : "text-rose-300");
+    msg.textContent = (ok ? ui().ok : ui().no(q.o[q.a])) + q.n;
+    const nb = document.createElement("button");
+    nb.type = "button";
+    nb.className = "mt-3 block bg-heritage-600 hover:bg-heritage-700 px-5 py-2 rounded-xl text-sm font-medium";
+    nb.textContent = cur + 1 < data().length ? ui().next : ui().fin;
+    nb.onclick = () => { cur++; cur < data().length ? loadQuiz() : showResult(); };
+    msg.appendChild(nb);
+    nb.focus();
+  }
+
+  function showResult() {
+    $("quiz-box").innerHTML = `<div class="text-center py-6"><h3 class="text-xl font-bold mb-2">${ui().done}</h3><p class="text-sm text-stone-200">${ui().score(score, data().length)}</p></div>`;
+  }
+
+  function resetQuiz() {
+    cur = 0; score = 0;
+    $("quiz-box").innerHTML = `<h3 id="question-text" class="font-bold text-base mb-4 text-heritage-100"></h3><div id="options-container" class="space-y-2.5"></div><div id="result-message" class="mt-3 text-sm font-semibold hidden" aria-live="polite"></div>`;
+    loadQuiz();
+  }
+  window.resetQuiz = resetQuiz;
+  // 備援：iframe 內若個別按鈕事件失效，改由整份文件統一接手
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("#options-container .opt");
+    if (!b || b.disabled) return;
+    choose([...b.parentNode.children].indexOf(b));
+  });
+
+  // ---- 手機選單（若有 #menu-btn / #mobile-menu）----
+  function initMenu() {
+    const btn = $("menu-btn"), menu = $("mobile-menu");
+    if (!btn || !menu) return;
+    btn.onclick = () => btn.setAttribute("aria-expanded", menu.classList.toggle("hidden") === false);
+    menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.add("hidden")));
+  }
+
+  const __init = () => {
+    collect();
+    buildSwitcher();
+    initMenu();
+    let lang = "zh";
+    try { lang = localStorage.getItem("lang") || ""; } catch (e) {}
+    if (!HTML_LANG[lang]) {
+      const nav = (navigator.language || "").toLowerCase();
+      lang = nav.startsWith("ja") ? "ja" : nav.startsWith("zh") ? "zh" : nav.startsWith("en") ? "en" : "zh";
+    }
+    setLang(lang);
+  };
+  if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", __init); else __init();
+})();
+
+</script>
+<script>
+/* 語音導覽：用瀏覽器內建的語音合成（Web Speech API）朗讀，依目前語言（中／英／日）播放，
+   並自動切到對應頁面、捲到對應段落。不需要任何音檔。 */
+(function () {
+  const synth = window.speechSynthesis;
+  const IDS = ["home", "fort-main", "residence", "south-gate", "gallery"];
+  const TAG = { zh: "zh-TW", en: "en-US", ja: "ja-JP" };
+
+  const T = {
+    zh: {
+      title: "語音導覽", start: "開始導覽", pause: "暫停", resume: "繼續", stop: "停止", prev: "上一站", next: "下一站", close: "關閉",
+      speed: "語速", nowhere: "尚未播放", unsupported: "你的瀏覽器不支援語音朗讀，請改用 Chrome、Edge 或 Safari。",
+      novoice: "找不到此語言的語音，可能會用預設語音朗讀。", noaudio: "沒有聽到聲音？請確認裝置音量與靜音開關，並改用 Chrome、Edge 或 Safari 再試。", err: "朗讀失敗：",
+      stops: ["歡迎來到紅毛城", "紅毛城主樓", "英國領事官邸", "南門", "今天的紅毛城"],
+      text: [
+        "歡迎來到紅毛城數位展覽。這座位在淡水河口的古堡，先後歷經西班牙、荷蘭、清朝與英國等不同政權。接下來，我們會依序認識主樓、領事官邸與南門，最後回到今天的紅毛城。",
+        "先來看紅毛城主樓。西班牙人在一六二九年於這一帶建造聖多明哥城，荷蘭人在一六四四年重建了今天看到的石造堡壘。因為當時民間稱荷蘭人為紅毛，所以叫做紅毛城。主堡的牆壁厚達數公尺，內部採用穹窿構造，屋頂的角樓與雉堞則是英國租借時期增建的。",
+        "旁邊這棟兩層樓的紅磚洋樓，是英國領事官邸，在一八九一年增建。你可以看到中國紅磚、閩南紅瓦與維多利亞式拱廊結合在一起。綠釉花瓶造型的欄杆，取平平安安的好兆頭。",
+        "園區入口的南門，是清朝修建圍牆時留下來的中式城門，以觀音山石條堆砌而成。它是園區裡唯一的中式建築，見證了不同政權在這裡交接。",
+        "紅毛城在一九八○年由政府收回，一九八四年底對外開放，成為國家一級古蹟。現在，它結合古蹟與數位展覽，讓更多人用新的方式認識淡水的歷史。感謝你的參觀。"
+      ]
+    },
+    en: {
+      title: "Audio guide", start: "Start tour", pause: "Pause", resume: "Resume", stop: "Stop", prev: "Previous stop", next: "Next stop", close: "Close",
+      speed: "Speed", nowhere: "Not playing", unsupported: "Your browser doesn’t support speech playback. Please use Chrome, Edge or Safari.",
+      novoice: "No voice found for this language; a default voice may be used.", noaudio: "No sound? Check your volume and mute switch, then try Chrome, Edge or Safari.", err: "Speech failed: ",
+      stops: ["Welcome to the fort", "The main fortress", "British Consular Residence", "The South Gate", "The fort today"],
+      text: [
+        "Welcome to the Fort San Domingo digital exhibition. Standing at the mouth of the Tamsui River, this fort has seen the Spanish, the Dutch, the Qing dynasty and the British. We will visit the main fortress, the consular residence and the South Gate, then return to the fort as it is today.",
+        "First, the main fortress. The Spanish built Fort San Domingo here in sixteen twenty-nine, and in sixteen forty-four the Dutch rebuilt it as the stone fortress you see today. Locals called the Dutch red-haired, which is how it became the Red Hair Castle. The walls are several meters thick, with vaulted construction inside. The corner turrets and battlements on the roof were added during the British lease.",
+        "Next door is the two-story red-brick British Consular Residence, added in eighteen ninety-one. Chinese red brick, Minnan red roof tiles and a Victorian arcade come together here. The balustrades shaped like green-glazed vases carry a wish for peace and safety.",
+        "At the entrance of the grounds is the South Gate, a Chinese-style gate left from when the Qing rebuilt the fort walls. It is made of stone blocks from Guanyin Mountain, and it is the only Chinese-style building on the site, a witness to the many powers that have held this place.",
+        "The government took the fort back in nineteen eighty and opened it to visitors at the end of nineteen eighty-four. Today it is a national first-class heritage site, and this exhibition pairs it with digital tools so more people can explore Tamsui’s history in a new way. Thank you for visiting."
+      ]
+    },
+    ja: {
+      title: "音声ガイド", start: "ツアー開始", pause: "一時停止", resume: "再開", stop: "停止", prev: "前のスポット", next: "次のスポット", close: "閉じる",
+      speed: "速度", nowhere: "再生していません", unsupported: "お使いのブラウザは音声読み上げに対応していません。Chrome、Edge、Safariをご利用ください。",
+      novoice: "この言語の音声が見つからないため、既定の音声で読み上げる場合があります。", noaudio: "音が出ない場合は、音量とミュート設定を確認し、Chrome・Edge・Safariでお試しください。", err: "読み上げに失敗しました：",
+      stops: ["紅毛城へようこそ", "紅毛城の主楼", "英国領事官邸", "南門", "現在の紅毛城"],
+      text: [
+        "紅毛城デジタル展覧会へようこそ。淡水河口に立つこの古城は、スペイン、オランダ、清朝、イギリスと、さまざまな政権の時代を見てきました。これから主楼、領事官邸、南門の順にご案内し、最後に現在の紅毛城へ戻ります。",
+        "まずは主楼です。一六二九年にスペイン人がこの地にサント・ドミンゴ城を築き、一六四四年にオランダ人が、現在見られる石造の城を再建しました。当時の人々がオランダ人を紅毛と呼んだことから、紅毛城と呼ばれます。壁の厚さは数メートルあり、内部はヴォールト構造です。屋上の角楼と胸壁は、イギリスの租借時代に増築されました。",
+        "隣の二階建ての赤レンガの洋館が、一八九一年に増築された英国領事官邸です。中国の赤レンガ、閩南の赤瓦、ヴィクトリア様式のアーチ回廊が組み合わされています。緑釉の花瓶形の欄干は、平安を願う縁起のよい意匠です。",
+        "敷地の入口にある南門は、清朝が城壁を修築した際に造られた中国式の城門で、観音山の石材で築かれています。敷地内で唯一の中国式建築であり、この地を治めた政権の移り変わりを物語っています。",
+        "紅毛城は一九八〇年に政府へ返還され、一九八四年末に一般公開されました。現在は国定第一級史跡として、デジタル展示と組み合わせた新しい形で淡水の歴史を伝えています。ご見学ありがとうございました。"
+      ]
+    }
+  };
+
+  let msg = "", cur = 0, chunks = [], ci = 0, state = "idle", token = 0, rate = 1, panel, btn;
+  const lang = () => window.currentLang || "zh";
+  const t = () => T[lang()];
+
+  function voice() {
+    const vs = synth.getVoices();
+    const p = lang();
+    const exact = vs.find(v => v.lang.replace("_", "-").toLowerCase() === TAG[p].toLowerCase());
+    return exact || vs.find(v => v.lang.toLowerCase().startsWith(p)) || null;
+  }
+  const split = s => s.match(/[^。！？.!?]+[。！？.!?]?/g) || [s];
+
+  function go(id) {
+    if (location.hash === "#" + id) { const el = document.getElementById(id); el && el.scrollIntoView(); }
+    else location.hash = "#" + id;
+  }
+
+  function speak() {
+    if (ci >= chunks.length) {
+      if (cur + 1 < IDS.length) return playStop(cur + 1);
+      state = "idle"; return render();
+    }
+    const my = ++token;
+    const u = new SpeechSynthesisUtterance(chunks[ci]);
+    u.lang = TAG[lang()]; u.rate = rate;
+    const v = voice(); if (v) u.voice = v;
+    let started = false;
+    u.onstart = () => { started = true; if (msg) { msg = ""; render(); } };
+    u.onend = () => { if (my !== token || state !== "playing") return; ci++; speak(); };
+    u.onerror = e => { if (my !== token || e.error === "canceled" || e.error === "interrupted") return; state = "idle"; msg = t().err + e.error; render(); };
+    // 取消後立刻朗讀，部分瀏覽器會把新的朗讀吞掉，所以稍等一下再開始
+    setTimeout(() => {
+      if (my !== token) return;
+      synth.resume();
+      synth.speak(u);
+      setTimeout(() => { if (my === token && state === "playing" && !started) { msg = t().noaudio; render(); } }, 4000);
+    }, 120);
+  }
+  function playStop(i) {
+    if (!synth) return;
+    synth.cancel(); token++;
+    msg = ""; cur = i; chunks = split(t().text[i]); ci = 0; state = "playing";
+    go(IDS[i]); render(); speak();
+  }
+  function pause() { state = "paused"; token++; synth.cancel(); render(); }
+  function resume() { state = "playing"; render(); speak(); }
+  function stop() { state = "idle"; token++; synth.cancel(); render(); }
+
+  function render() {
+    if (!panel) return;
+    const s = t();
+    const playing = state === "playing", paused = state === "paused";
+    const list = s.stops.map((name, i) => `
+      <li><button type="button" data-act="stop" data-i="${i}" class="w-full flex items-center gap-3 text-left px-3 py-2 rounded-lg hover:bg-white/10 ${state !== "idle" && i === cur ? "bg-white/15 font-semibold" : ""}" ${state !== "idle" && i === cur ? 'aria-current="true"' : ""}>
+        <span class="w-6 h-6 rounded-full bg-heritage-600 text-xs flex items-center justify-center shrink-0">${i + 1}</span><span class="text-sm">${name}</span></button></li>`).join("");
+    const main = state === "idle" ? `<button type="button" data-act="start" class="flex-1 bg-heritage-600 hover:bg-heritage-700 rounded-xl py-2.5 text-sm font-semibold"><i class="fa-solid fa-play mr-2"></i>${s.start}</button>`
+      : `<button type="button" data-act="prev" aria-label="${s.prev}" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20" ${cur === 0 ? "disabled" : ""}><i class="fa-solid fa-backward-step"></i></button>
+         <button type="button" data-act="${playing ? "pause" : "resume"}" class="flex-1 bg-heritage-600 hover:bg-heritage-700 rounded-xl py-2.5 text-sm font-semibold"><i class="fa-solid ${playing ? "fa-pause" : "fa-play"} mr-2"></i>${playing ? s.pause : s.resume}</button>
+         <button type="button" data-act="next" aria-label="${s.next}" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20" ${cur === IDS.length - 1 ? "disabled" : ""}><i class="fa-solid fa-forward-step"></i></button>
+         <button type="button" data-act="halt" aria-label="${s.stop}" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20"><i class="fa-solid fa-stop"></i></button>`;
+    panel.innerHTML = `
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-bold flex items-center gap-2"><i class="fa-solid fa-headphones text-heritage-300"></i>${s.title}</h2>
+        <button type="button" data-act="close" aria-label="${s.close}" class="w-8 h-8 rounded-lg hover:bg-white/10"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <ol class="space-y-1 mb-4">${list}</ol>
+      <div class="flex items-center gap-2 mb-3">${main}</div>
+      <label class="flex items-center justify-between text-xs text-stone-300">${s.speed}
+        <select data-act="rate" class="bg-heritage-900 border border-white/20 rounded-lg px-2 py-1">
+          ${[0.8, 1, 1.2, 1.5].map(r => `<option value="${r}" ${r === rate ? "selected" : ""}>${r}x</option>`).join("")}
+        </select></label>
+      <p class="mt-3 text-xs text-stone-400" aria-live="polite">${!synth ? s.unsupported : msg ? msg : (synth.getVoices().length && !voice() ? s.novoice : (state === "idle" ? s.nowhere : s.stops[cur]))}</p>`;
+  }
+
+  function toggle(open) {
+    const show = open === undefined ? panel.classList.contains("hidden") : open;
+    panel.classList.toggle("hidden", !show);
+    btn.setAttribute("aria-expanded", show);
+    if (show) render();
+  }
+
+  function init() {
+    btn = document.getElementById("guide-btn");
+    if (!btn) return;
+    panel = document.createElement("div");
+    panel.id = "guide-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", "Audio guide");
+    panel.className = "hidden fixed z-[60] top-24 left-3 right-3 sm:left-auto sm:right-6 sm:w-96 bg-heritage-950 text-white rounded-2xl p-5 shadow-2xl border border-white/10";
+    document.body.appendChild(panel);
+    btn.addEventListener("click", () => toggle());
+    panel.addEventListener("click", e => {
+      const b = e.target.closest("[data-act]"); if (!b) return;
+      const a = b.dataset.act;
+      if (a === "close") toggle(false);
+      else if (a === "start") playStop(0);
+      else if (a === "stop") playStop(+b.dataset.i);
+      else if (a === "pause") pause();
+      else if (a === "resume") resume();
+      else if (a === "halt") stop();
+      else if (a === "prev" && cur > 0) playStop(cur - 1);
+      else if (a === "next" && cur < IDS.length - 1) playStop(cur + 1);
+    });
+    panel.addEventListener("change", e => {
+      if (e.target.dataset.act !== "rate") return;
+      rate = +e.target.value;
+      if (state === "playing") { token++; synth.cancel(); speak(); }
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.classList.contains("hidden")) { toggle(false); btn.focus(); } });
+    document.addEventListener("langchange", () => { stop(); });
+    window.addEventListener("pagehide", () => synth && synth.cancel());
+    if (synth) synth.addEventListener("voiceschanged", render);
+    if (!synth) btn.title = T.zh.unsupported;
+  }
+  if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+</script>
+</body>
+</html>
